@@ -1,6 +1,8 @@
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import FadingVideo from './FadingVideo'
 import BlurText from './BlurText'
+import Sunlight from './Sunlight'
 
 const fadeUpBlur = {
   initial: { filter: 'blur(10px)', opacity: 0, y: 20 },
@@ -8,6 +10,14 @@ const fadeUpBlur = {
 }
 
 export default function Hero() {
+  const [started, setStarted] = useState(false)
+
+  /* ——— 300ms initial pause before the scene begins ——— */
+  useEffect(() => {
+    const timer = setTimeout(() => setStarted(true), 300)
+    return () => clearTimeout(timer)
+  }, [])
+
   return (
     <section className="relative h-screen overflow-hidden bg-black">
       {/* Background video */}
@@ -17,13 +27,16 @@ export default function Hero() {
         style={{ width: '120%', height: '120%' }}
       />
 
+      {/* Cinematic sunlight entering from upper-right */}
+      <Sunlight />
+
       {/* Content */}
       <div className="relative z-10 flex flex-col h-full">
         {/* Credits — top right */}
         <motion.div
           initial={fadeUpBlur.initial}
-          animate={fadeUpBlur.animate}
-          transition={{ duration: 0.8, delay: 1.3, ease: 'easeOut' }}
+          animate={started ? fadeUpBlur.animate : fadeUpBlur.initial}
+          transition={{ duration: 0.8, delay: 1.0, ease: 'easeOut' }}
           className="fixed top-5 right-6 md:right-10 lg:right-14 z-50 text-right"
         >
           <p className="text-[14px] md:text-[16px] text-white/45 font-heading italic tracking-[0.02em] leading-[1.7]">
@@ -31,23 +44,23 @@ export default function Hero() {
             <span className="text-white/70">Ronak I. Anjani</span>
             <span className="text-white/40"> · 10<sup>th</sup> B</span>
           </p>
-        </motion.div>
-
-        {/* Main content */}
+        </motion.div>          {/* Main content */}
         <div className="flex-1 flex flex-col items-center justify-start pt-28 sm:pt-32 lg:pt-36 px-4 text-center">
           {/* Headline */}
-          <div className="max-w-4xl">
-            <BlurText
-              text="His First Flight"
-              className="text-7xl md:text-8xl lg:text-[7rem] font-heading italic text-white leading-[0.8] tracking-[-4px]"
-            />
-          </div>
+          {started && (
+            <div className="max-w-4xl">
+              <BlurText
+                text="His First Flight"
+                className="text-7xl md:text-8xl lg:text-[7rem] font-heading italic text-white leading-[0.8] tracking-[-4px]"
+              />
+            </div>
+          )}
 
           {/* Subtitle */}
           <motion.p
             initial={fadeUpBlur.initial}
-            animate={fadeUpBlur.animate}
-            transition={{ duration: 0.8, delay: 0.7, ease: 'easeOut' }}
+            animate={started ? fadeUpBlur.animate : fadeUpBlur.initial}
+            transition={{ duration: 0.8, delay: 0.4, ease: 'easeOut' }}
             className="mt-5 text-base md:text-lg text-white/85 max-w-lg font-body font-light leading-[1.75] tracking-[0.01em]"
           >
             A timeless story by Liam O'Flaherty about a young seagull who fears
@@ -57,8 +70,8 @@ export default function Hero() {
           {/* Author card */}
           <motion.div
             initial={fadeUpBlur.initial}
-            animate={fadeUpBlur.animate}
-            transition={{ duration: 0.8, delay: 1.0, ease: 'easeOut' }}
+            animate={started ? fadeUpBlur.animate : fadeUpBlur.initial}
+            transition={{ duration: 0.8, delay: 0.7, ease: 'easeOut' }}
             className="mt-8 w-full max-w-md"
           >
             <div className="liquid-glass rounded-[1.25rem] p-6 text-center">
