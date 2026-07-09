@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import FadingVideo from './FadingVideo'
 import { NestIcon, FeatherIcon, SeagullIcon } from './icons'
@@ -53,6 +53,33 @@ export default function Capabilities() {
   const current = selectedChapter !== null ? CHAPTERS[selectedChapter] : null
   const CurrentIcon = current?.icon
 
+  /* ——— Initial entrance animation on page load ——— */
+
+  const [initialEntrance, setInitialEntrance] = useState(false)
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => setInitialEntrance(true))
+    return () => cancelAnimationFrame(raf)
+  }, [])
+
+  /* ——— Compute heading animate targets ——— */
+
+  const chapterOpen = selectedChapter !== null
+
+  const headingTarget = !initialEntrance
+    ? { opacity: 0, y: 24 }
+    : {
+        opacity: chapterOpen ? 0.55 : 1,
+        y: chapterOpen ? -6 : 0
+      }
+
+  const subtitleTarget = !initialEntrance
+    ? { opacity: 0, y: 24 }
+    : {
+        opacity: chapterOpen ? 0.35 : 1,
+        y: chapterOpen ? -4 : 0
+      }
+
   /* ——— Offset for remaining cards sliding inward ——— */
 
   const getCardOffset = (index: number): number => {
@@ -76,23 +103,15 @@ export default function Capabilities() {
         <div className="flex-1 flex flex-col items-center justify-center text-center">
           <div>
             <motion.h2
-              initial={{ opacity: 0, y: 24 }}
-              animate={{
-                opacity: selectedChapter !== null ? 0.55 : 1,
-                y: selectedChapter !== null ? -6 : 0
-              }}
-              transition={{ duration: 0.5, ease: CINEMATIC_EASE }}
+              animate={headingTarget}
+              transition={{ duration: 0.45, ease: CINEMATIC_EASE }}
               className="font-heading italic text-4xl md:text-5xl lg:text-[4rem] text-white leading-[1.1] tracking-[-2px]"
             >
               The story unfolds in three chapters.
             </motion.h2>
             <motion.p
-              initial={{ opacity: 0, y: 24 }}
-              animate={{
-                opacity: selectedChapter !== null ? 0.35 : 1,
-                y: selectedChapter !== null ? -4 : 0
-              }}
-              transition={{ duration: 0.5, delay: 0.08, ease: CINEMATIC_EASE }}
+              animate={subtitleTarget}
+              transition={{ duration: 0.45, delay: 0.08, ease: CINEMATIC_EASE }}
               className="mt-3 text-base text-white/60 font-body font-light tracking-wide"
             >
               Select a chapter to continue.
@@ -129,9 +148,9 @@ export default function Capabilities() {
                 layoutId={`chapter-${selectedChapter}`}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                exit={{ opacity: 0, scale: 0.88 }}
+                exit={{ opacity: 0, scale: 0.88, height: 0 }}
                 transition={{ duration: 0.45, ease: CINEMATIC_EASE }}
-                className="relative z-30 w-full -mx-8 md:-mx-16 lg:-mx-20 px-8 md:px-16 lg:px-20"
+                className="relative z-30 w-full -mx-8 md:-mx-16 lg:-mx-20 px-8 md:px-16 lg:px-20 overflow-hidden"
               >
                 <div className="liquid-glass rounded-[1.5rem] p-8 md:p-10 lg:p-12 overflow-hidden relative">
                   {/* ——— Accent illustration ——— */}

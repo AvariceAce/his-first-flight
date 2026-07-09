@@ -26,10 +26,10 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 1.3, ease: 'easeOut' }}
           className="fixed top-5 right-6 md:right-10 lg:right-14 z-50 text-right"
         >
-          <p className="text-[10px] md:text-[11px] text-white/45 font-body tracking-[0.08em] leading-snug">
-            website made by - <br />
+          <p className="text-[14px] md:text-[16px] text-white/45 font-heading italic tracking-[0.02em] leading-[1.7]">
+            A Digital Interpretation by<br />
             <span className="text-white/70">Ronak I. Anjani</span>
-            <span className="text-white/40"> · 10th B</span>
+            <span className="text-white/40"> · 10<sup>th</sup> B</span>
           </p>
         </motion.div>
 
